@@ -620,3 +620,8 @@ img.rc-avatar{object-fit:cover;padding:0}
  .future-link::after{display:none!important}
  .future-link{font-size:1.15rem;line-height:1;padding:2px 0;transform:rotate(90deg)}
 }
+
+/* Scroll reveal animations */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal.in-view{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}

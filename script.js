@@ -871,3 +871,6 @@ chooseExample(0);openStage(0,false);
 
 // Typewriter animation for 01 / INPUT chips
 (()=>{const f=document.getElementById('futureFile'),d=document.getElementById('futureDoc');if(!f||!d)return;let timer;function typeText(el,text,cb){clearTimeout(timer);el.textContent='';el.classList.add('typing-cursor');let idx=0;function step(){if(idx<=text.length){el.textContent=text.slice(0,idx++);timer=setTimeout(step,35)}else{el.classList.remove('typing-cursor');if(cb)cb()}}step()}function runType(){const t1=f.textContent,t2=d.textContent;typeText(f,t1,()=>typeText(d,t2))}document.querySelectorAll('#futureFlow [data-kind]').forEach(b=>b.addEventListener('click',()=>setTimeout(runType,20)));runType()})();
+
+// Scroll reveal for sections
+(()=>{const els=document.querySelectorAll('main > section:not(#home), footer');if(!els.length)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;els.forEach(el=>el.classList.add('reveal'));const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}})},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});els.forEach(el=>io.observe(el))})();
